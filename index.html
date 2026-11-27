@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do Not Press</title>
+<style>
+  :root { --bg: #fff8e7; --fg: #222; --btn: #ff3b3b; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; overflow: hidden;
+    font-family: "Comic Sans MS", "Comic Neue", cursive, sans-serif;
+    background: var(--bg); color: var(--fg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 16px;
+  }
+  h1 { font-size: clamp(2rem, 6vw, 4rem); margin: 0 0 .5rem; }
+  #msg { font-size: 1.25rem; min-height: 3rem; max-width: 600px; }
+  #count { opacity: .6; margin-top: 1rem; }
+  #btn {
+    position: absolute; padding: 1.2rem 2rem; font-size: 1.4rem; font-family: inherit;
+    border: none; border-radius: 999px; background: var(--btn); color: #fff; cursor: pointer;
+    box-shadow: 0 6px 0 #a10000; transition: transform .15s;
+  }
+  #btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #a10000; }
+  .shake { animation: shake .3s; }
+  @keyframes shake { 25% { transform: translateX(-8px) rotate(-3deg); } 75% { transform: translateX(8px) rotate(3deg); } }
+</style>
+</head>
+<body>
+  <h1>🚫 DO NOT PRESS 🚫</h1>
+  <div id="msg">Seriously. Don't.</div>
+  <div id="count"></div>
+  <button id="btn">PRESS ME</button>
+
+<script>
+const msgs = [
+  "Wow. You pressed it.",
+  "Okay, that's twice. Bold.",
+  "The button has filed a complaint.",
+  "Nothing happened. Nothing will ever happen.",
+  "You have now wasted 4 clicks of your finite life.",
+  "The button is tired.",
+  "Fine. The button will start running away.",
+  "You're persistent, I'll give you that.",
+  "Your manager can see this.",
+  "Achievement unlocked: Absolutely Nothing 🏆",
+  "This button is now sentient. Congrats.",
+  "Please go do something productive.",
+];
+const btn = document.getElementById("btn");
+const msg = document.getElementById("msg");
+const count = document.getElementById("count");
+let n = 0;
+
+function center() {
+  btn.style.left = (innerWidth - btn.offsetWidth) / 2 + "px";
+  btn.style.top = innerHeight * 0.65 + "px";
+}
+function flee() {
+  btn.style.left = Math.random() * (innerWidth - btn.offsetWidth) + "px";
+  btn.style.top = Math.random() * (innerHeight - btn.offsetHeight) + "px";
+}
+
+btn.addEventListener("click", () => {
+  msg.textContent = msgs[Math.min(n, msgs.length - 1)];
+  n++;
+  count.textContent = `Pointless clicks: ${n}`;
+  document.body.style.background = `hsl(${Math.random() * 360}, 80%, 90%)`;
+  btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake");
+  if (n >= 12) btn.textContent = ["NO", "STOP", "WHY", "🙃", "PLEASE"][n % 5];
+});
+
+btn.addEventListener("mouseenter", () => { if (n >= 7 && Math.random() < 0.7) flee(); });
+addEventListener("resize", center);
+center();
+</script>
+</body>
+</html>
